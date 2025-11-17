@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Insights & Summary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💪 FitTrack Pro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="activity.html">Activity Log</a></li>
+                <li><a href="meals.html">Meal Planner</a></li>
+                <li><a href="insights.html" class="active">Insights</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Insights & Summary</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="downloadBtn">📥 Download Summary</button>
+                <button class="btn btn-danger" id="resetBtn">🔄 Reset Dashboard</button>
+            </div>
+        </header>
+
+        <!-- Weekly Overview Cards -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-icon">🏃</div>
+                <div class="stat-info">
+                    <div class="stat-title">Total Activities</div>
+                    <div class="stat-value" id="totalActivities">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <div class="stat-title">Calories Burned</div>
+                    <div class="stat-value" id="weeklyCalories">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-info">
+                    <div class="stat-title">Active Minutes</div>
+                    <div class="stat-value" id="weeklyMinutes">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <div class="stat-title">Goals Met</div>
+                    <div class="stat-value"><span id="goalsMet">0</span>/7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Activities Chart -->
+        <div class="chart-container">
+            <h2>Weekly Activities</h2>
+            <div class="chart" id="weeklyActivitiesChart">
+                <div class="chart-bar-container">
+                    <div class="chart-label">Mon</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Tue</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Wed</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Thu</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Fri</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Sat</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Sun</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-legend">Activities Count</div>
+        </div>
+
+        <!-- Weekly Calories Chart -->
+        <div class="chart-container">
+            <h2>Weekly Calories Burned</h2>
+            <div class="chart calories-chart" id="weeklyCaloriesChart">
+                <div class="chart-bar-container">
+                    <div class="chart-label">Mon</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Tue</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Wed</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Thu</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Fri</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Sat</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar-container">
+                    <div class="chart-label">Sun</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar calories-bar" data-value="0" style="height: 0%">
+                            <span class="bar-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-legend">Calories (kcal)</div>
+        </div>
+
+        <!-- Activity Breakdown -->
+        <div class="activity-breakdown">
+            <h2>Activity Type Breakdown</h2>
+            <div class="breakdown-list" id="activityBreakdown">
+                <!-- Will be dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚠️ Reset Dashboard</h2>
+            </div>
+            <p>Are you sure you want to reset all dashboard data? This action cannot be undone.</p>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelResetBtn">Cancel</button>
+                <button class="btn btn-danger" id="confirmResetBtn">Reset All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">📥</div>
+            <h2>Summary Downloaded!</h2>
+            <p>Your fitness summary has been prepared.</p>
+            <button class="btn btn-primary" id="closeDownloadBtn">Close</button>
+        </div>
+    </div>
+
+    <script src="insights.js"></script>
+</body>
+</html>

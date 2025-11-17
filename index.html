@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Daily Wellness Overview</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💪 FitTrack Pro</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="activity.html">Activity Log</a></li>
+                <li><a href="meals.html">Meal Planner</a></li>
+                <li><a href="insights.html">Insights</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Daily Wellness Overview</h1>
+            <div class="live-clock" id="liveClock"></div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Steps Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">👟</span>
+                    <h2>Steps Taken</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stat-value" id="stepsValue">0</div>
+                    <div class="stat-goal">Goal: <span id="stepsGoal">10000</span></div>
+                    <div class="progress-ring" data-progress="0" id="stepsProgress">
+                        <svg width="200" height="200">
+                            <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="progress-ring-circle" cx="100" cy="100" r="90" id="stepsCircle"></circle>
+                            <text x="100" y="105" class="progress-text" id="stepsPercent">0%</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calories Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🔥</span>
+                    <h2>Calories Burned</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stat-value" id="caloriesValue">0</div>
+                    <div class="stat-goal">Goal: <span id="caloriesGoal">2500</span></div>
+                    <div class="progress-ring" data-progress="0" id="caloriesProgress">
+                        <svg width="200" height="200">
+                            <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="progress-ring-circle" cx="100" cy="100" r="90" id="caloriesCircle"></circle>
+                            <text x="100" y="105" class="progress-text" id="caloriesPercent">0%</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Intake Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">💧</span>
+                    <h2>Water Intake</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stat-value"><span id="waterValue">0</span> L</div>
+                    <div class="stat-goal">Goal: <span id="waterGoal">3</span> L</div>
+                    <div class="progress-ring" data-progress="0" id="waterProgress">
+                        <svg width="200" height="200">
+                            <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="progress-ring-circle" cx="100" cy="100" r="90" id="waterCircle"></circle>
+                            <text x="100" y="105" class="progress-text" id="waterPercent">0%</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-label">Active Minutes</div>
+                <div class="stat-number" id="activeMinutes">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Distance</div>
+                <div class="stat-number"><span id="distance">0</span> km</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Heart Rate</div>
+                <div class="stat-number"><span id="heartRate">0</span> bpm</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Sleep</div>
+                <div class="stat-number"><span id="sleep">0</span> hrs</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
